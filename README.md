@@ -33,6 +33,17 @@ Several methods exist to get started with hacking IoTGoat.
 
 Refer to the [Getting started](https://github.com/OWASP/IoTGoat/wiki/Getting-started) page for additional details and screencaptures.
 
+### Troubleshooting
+
+These fixes come from user reports in [#2](https://github.com/OWASP/IoTGoat/issues/2).
+
+| Symptom | Fix |
+| --- | --- |
+| VirtualBox reaches GRUB, then crashes while decompressing the kernel | Enable PAE/NX under Machine > Settings > System > Processor, and create the VM as `Type: Linux`, `Version: Linux 2.6 / 3.x / 4.x (32-bit)`. |
+| Boot stops after `crng init done` and seems to hang | The console is waiting for input. Press Enter. |
+| The web interface is unreachable from the host over NAT in VirtualBox | Switch the network adapter to Bridged Adapter. One user reported that the `.vmdk` worked with bridged networking where the `.vdi` did not. VMware works with NAT by default. |
+| Raspberry Pi 4 shows a black screen | IoTGoat is built on OpenWrt 18.06.2, which does not support the Pi 4. Use a Raspberry Pi 2 (BRCM2708 / BRCM2709). |
+
 ### Building from source
 OpenWrt can build many different CPU platforms and boards. Building from source gives users the flexibility to flash IoTGoat on supported OpenWrt hardware. Ensure 10-15GB disk space is available with at least 4GB of RAM and a [supported Linux distribution such as Ubuntu 18.04](https://openwrt.org/docs/guide-developer/build-system/install-buildsystem). Use the following steps to get started with building custom firmware. 
 
@@ -46,7 +57,7 @@ $ ./scripts/feeds install -a
 $ make menuconfig # select your preferred configuration for the toolchain, target system & firmware packages.
 $ make # Build your firmware with make. This will download all sources, build the cross-compile toolchain and then cross-compile the Linux kernel & all chosen applications for your target system.
 ```
-The first build will take some time to complete and will vary based on the provided internet connection for downloading the toolchain. Once a successful build is complete, the compiled firmware will be placed in the following directory `IoTGoat/OpenWrt/openwrt-18.06.2/bin/targets/` depending on the target selected in `menuconfig`. For example, IoTGoat Raspberry Pi 2 firmware will be located in the following directory `IoTGoat/OpenWrt/openwrt-18.06.2/bin/targets/brcm2708/bcm2709`. IoTGoat build configuration files are made availble for x86 (`.config-x86`) and Raspberry Pi 2 (`.config-rpi`) platforms.
+The first build will take some time to complete and will vary based on the provided internet connection for downloading the toolchain. Once a successful build is complete, the compiled firmware will be placed in the following directory `IoTGoat/OpenWrt/openwrt-18.06.2/bin/targets/` depending on the target selected in `menuconfig`. For example, IoTGoat Raspberry Pi 2 firmware will be located in the following directory `IoTGoat/OpenWrt/openwrt-18.06.2/bin/targets/brcm2708/bcm2709`. IoTGoat build configuration files are made available for x86 (`.config-x86`) and Raspberry Pi 2 (`.config-rpi`) platforms.
 
 #### Project leaders
 

@@ -3,8 +3,16 @@ name: C/C++ CI
 on:
   push:
     branches: [ "master" ]
+    paths-ignore:
+      - '**.md'
+      - 'images/**'
+      - 'docker/**'
   pull_request:
     branches: [ "*" ]
+    paths-ignore:
+      - '**.md'
+      - 'images/**'
+      - 'docker/**'
   workflow_dispatch:
   schedule:
     - cron: '0 0 * * 5'
@@ -19,11 +27,13 @@ env:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    # Pinned to the last image that built successfully. Scheduled builds have
+    # failed since ubuntu-latest moved to Ubuntu 26.04 (2026-10-19 to 2026-11-19).
+    runs-on: ubuntu-24.04
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
       with:
         fetch-depth: 0
 
